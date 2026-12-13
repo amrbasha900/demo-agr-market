@@ -1,0 +1,231 @@
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("/fonts/400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("/fonts/600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("/fonts/700.woff2") format("woff2");
+}
+:root {
+  --forest: #1f3a1e; /* dark CTA, nav, admin sidebar */
+  --forest-2: #2b4a26;
+  --olive: #4c6a2a; /* glass card base */
+  --olive-2: #5f7a34;
+  --lime: #95c94f; /* primary lime CTA */
+  --lime-2: #a8d46a; /* lime pill / accents */
+  --lime-text: #c6e88a; /* lime text on dark */
+  --ivory: #eef0e5; /* sheet background */
+  --ivory-2: #f6f7f0; /* inputs, light cards */
+  --tint: #dfe6cf; /* tinted info rows, service tiles */
+  --line: #d9dfcc;
+  --ink: #1d2a1b;
+  --ink-2: #5d6857;
+  --ink-3: #98a090;
+  --amber-bg: #e8c76a;
+  --amber-ink: #4a3808;
+  --amber-soft: #f6ebc8;
+  --red: #c0392b;
+  --red-bg: #f4c4c0;
+  --red-ink: #8e1f1f;
+  --white: #fff;
+  --glass: rgba(70, 94, 38, 0.74);
+  --glass-dark: rgba(34, 56, 28, 0.82);
+  --glass-line: rgba(255, 255, 255, 0.14);
+  --shadow: 0 10px 30px rgba(20, 35, 15, 0.22);
+  --font: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font: 16px/1.65 var(--font);
+}
+header {
+  background: var(--forest);
+  color: white;
+  padding: 14px max(5vw, 16px);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+header strong {
+  font-size: 1.5rem;
+}
+nav,
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button {
+  border: 0;
+  background: var(--lime);
+  color: var(--forest);
+  border-radius: 12px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: 650;
+}
+button.secondary,
+nav button {
+  background: var(--tint);
+}
+nav button.active {
+  background: var(--lime);
+}
+main {
+  max-width: 1080px;
+  margin: auto;
+  padding: 20px;
+}
+.hero {
+  background:
+    linear-gradient(90deg, transparent, #1f3a1ed9),
+    url("/img/aerial.jpg") center/cover;
+  border-radius: 24px;
+  color: white;
+  padding: 45px 32px;
+}
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  gap: 16px;
+  margin-block: 16px;
+}
+.card,
+form.panel,
+.panel {
+  background: var(--ivory-2);
+  border: 1px solid var(--line);
+  padding: 18px;
+  border-radius: 20px;
+  margin-block: 12px;
+}
+.grid .card {
+  margin: 0;
+}
+.card img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.card h2,
+h3,
+p {
+  margin: 6px 0;
+}
+.pill {
+  display: inline-block;
+  background: var(--tint);
+  color: var(--forest);
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+.verified {
+  color: #12659a;
+}
+label {
+  display: grid;
+  gap: 3px;
+  margin: 8px 0;
+  flex: 1;
+  min-width: 130px;
+}
+input,
+select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 6px 10px;
+  background: white;
+}
+form button {
+  margin-top: 8px;
+}
+small {
+  color: var(--ink-2);
+}
+#notice:not(:empty) {
+  position: sticky;
+  top: 0;
+  background: #f8eac3;
+  padding: 10px;
+  text-align: center;
+  z-index: 2;
+}
+button:disabled {
+  opacity: 0.55;
+}
+.narrow {
+  max-width: 580px;
+  margin: auto;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.entry {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+[hidden] {
+  display: none !important;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.btn:active {
+  transform: scale(0.985);
+  filter: brightness(0.95);
+}
+.panel button {
+  border-radius: 999px;
+}
+.hero + .row {
+  position: relative;
+  background: var(--ivory-2);
+  border-radius: 20px;
+  padding: 8px 20px;
+  margin: -14px 12px 0;
+  box-shadow: 0 4px 12px #21351d12;
+}
