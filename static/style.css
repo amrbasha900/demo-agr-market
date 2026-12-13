@@ -229,3 +229,5 @@ summary {
   margin: -14px 12px 0;
   box-shadow: 0 4px 12px #21351d12;
 }
+
+.preview-banner { margin: 0; padding: 6px 16px; text-align: center; background: var(--tint); }

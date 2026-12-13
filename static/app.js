@@ -83,6 +83,11 @@ function note(s) {
   $("#notice").textContent = s;
 }
 async function load() {
+  if (globalThis.marketPreview) {
+    state = await globalThis.marketPreview.read();
+    render();
+    return;
+  }
   const r = await fetch("/api/state", { cache: "no-store" });
   if (!r.ok) throw Error("تعذر تحميل السوق");
   state = await r.json();
@@ -130,6 +135,21 @@ function render() {
   if (page === "publish") publishFields();
 }
 function login() {
+  if (globalThis.marketPreview)
+    return (
+      '<section class="panel"><h1>تجربة السوق</h1><p>اختر دوراً لتجربة دورة البيع على هذا الجهاز.</p>' +
+      [
+        ["buyer", "المشتري"],
+        ["office", "مكتب التسويق"],
+        ["admin", "إدارة المنصة"],
+      ]
+        .map(
+          ([role, label]) =>
+            '<button data-preview-role="' + role + '">' + label + "</button>",
+        )
+        .join(" ") +
+      "</section>"
+    );
   return (
     '<div class="narrow"><h1>حسابك في السوق</h1>' +
     (!phone
@@ -557,6 +577,7 @@ function admin() {
   );
 }
 async function post(data) {
+  if (globalThis.marketPreview) return globalThis.marketPreview.write(data);
   const r = await fetch("/api/action", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -568,6 +589,13 @@ async function post(data) {
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("button");
   if (!b) return;
+  if (b.dataset.previewRole && globalThis.marketPreview) {
+    globalThis.marketPreview.select(b.dataset.previewRole);
+    page = "market";
+    history.replaceState(null, "", "#market");
+    await load();
+    return;
+  }
   if (b.dataset.page) {
     note("");
     go(b.dataset.page);
